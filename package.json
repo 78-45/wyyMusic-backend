@@ -92,6 +92,7 @@
     "pkg": "^5.8.0",
     "power-assert": "1.6.1",
     "prettier": "2.7.1",
-    "typescript": "4.5.2"
+    "typescript": "4.5.2",
+    "wrangler": "^4.177.0"
   }
 }

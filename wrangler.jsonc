@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wyymusic-backend",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-08-04",
+  "compatibility_flags": ["nodejs_compat"],
+  "alias": {
+    // require('axios') 默认会命中 dist/browser 预构建包，与 ESM 版本是两个不同实例，
+    // 统一指向 ESM 源码，保证 worker.mjs 里设置的 adapter 对业务代码生效
+    "axios": "./node_modules/axios/index.js",
+    "iconv-lite": "./shims/iconv-lite.cjs",
+    "pac-proxy-agent": "./shims/pac-proxy-agent.cjs"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

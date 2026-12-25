@@ -10,3 +10,4 @@ bin
 .env*
 # wrangler 本地运行产生的缓存与临时包
 .wrangler
+.wrangler-dry

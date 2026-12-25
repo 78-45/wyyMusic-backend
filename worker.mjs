@@ -29,6 +29,24 @@ app.get('/', (req, res) => {
   })
 })
 
+// 解析网易云公开外链的最终 https 地址，避免 https 页面加载 http 音频被拦截
+app.get('/play/url', async (req, res) => {
+  const id = req.query.id
+  try {
+    const r = await fetch(
+      `https://music.163.com/song/media/outer/url?id=${id}.mp3`,
+      { redirect: 'manual' }
+    )
+    const location = r.headers.get('location') || ''
+    const url = /music\.126\.net/.test(location)
+      ? location.replace(/^http:\/\//, 'https://')
+      : ''
+    res.json({ code: url ? 200 : 404, id, url })
+  } catch (e) {
+    res.json({ code: 502, id, url: '', msg: String(e) })
+  }
+})
+
 app.listen(3000)
 
 export default httpServerHandler({ port: 3000 })

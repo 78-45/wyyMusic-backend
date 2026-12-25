@@ -10,6 +10,21 @@ import moduleDefs from './cloud-functions/module-defs.js'
 axios.defaults.adapter = fetchAdapter
 
 const app = server.consturctServer(moduleDefs)
+
+// 根路径没有对应接口，返回一段说明，避免访问首页时看到 Cannot GET /
+app.get('/', (req, res) => {
+  res.json({
+    code: 200,
+    msg: 'NeteaseCloudMusicApi 已在 Cloudflare Workers 上运行',
+    examples: [
+      '/search/hot',
+      '/search?keywords=圣诞结',
+      '/playlist/detail?id=3778678',
+      '/song/url/v1?id=347230&level=standard',
+    ],
+  })
+})
+
 app.listen(3000)
 
 export default httpServerHandler({ port: 3000 })

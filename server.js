@@ -224,7 +224,7 @@ function consturctServer(moduleDefs) {
         const moduleResponse = await moduleDef.module(query, (...params) => {
           // 参数注入客户端IP
           const obj = [...params]
-          let ip = req.ip
+          let ip = globalThis.__CLIENT_IP_OVERRIDE__ || req.ip
 
           if (ip.substr(0, 7) == '::ffff:') {
             ip = ip.substr(7)

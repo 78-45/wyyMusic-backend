@@ -4,6 +4,10 @@
   "main": "worker.mjs",
   "compatibility_date": "2026-08-04",
   "compatibility_flags": ["nodejs_compat"],
+  // 让执行位置靠近网易云服务端，避免落在远端机房导致回源被判不可播放
+  "placement": {
+    "mode": "smart"
+  },
   "alias": {
     // require('axios') 默认会命中 dist/browser 预构建包，与 ESM 版本是两个不同实例，
     // 统一指向 ESM 源码，保证 worker.mjs 里设置的 adapter 对业务代码生效
